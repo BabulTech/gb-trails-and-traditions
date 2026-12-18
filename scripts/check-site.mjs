@@ -43,7 +43,7 @@ try{
   assert.equal(response?.status(),200,path);
   await page.locator("main h1").waitFor();
  };
- const mainRoutes=["/","/destinations/","/tours/","/rent-a-car/","/cuisine/","/cuisine/menu/","/plan-my-trip/","/gallery/","/guides/","/about/","/contact/","/destinations/upper-kachura-lake/","/tours/skardu-escape/","/rent-a-car/toyota-prado/","/cuisine/chicken-karahi/","/guides/planning-a-family-trip-to-skardu/"];
+ const mainRoutes=["/","/destinations/","/tours/","/rent-a-car/","/cuisine/","/cuisine/menu/","/plan-my-trip/","/gallery/","/guides/","/about/","/contact/","/destinations/upper-kachura-lake/","/tours/skardu-escape/","/rent-a-car/toyota-vitz/","/cuisine/chicken-karahi/","/guides/planning-a-family-trip-to-skardu/"];
  for(const width of [320,360,390,768,1024,1440,1920]){
   await page.setViewportSize({width,height:900});
   for(const route of width===390||width===1440?mainRoutes:["/","/destinations/","/plan-my-trip/"]){
@@ -76,11 +76,9 @@ try{
  await page.getByRole("region",{name:"Tour comparison"}).or(page.locator('[aria-label="Tour comparison"]')).first().waitFor();
  diagnostics.interactions.push("Tour filters and comparison");
 
- await navigate("/rent-a-car/?type=4%C3%974&people=5");
- await page.getByText("3 results",{exact:true}).waitFor();
- await page.getByRole("link",{name:"Toyota Prado",exact:true}).first().click();
- await page.getByRole("button",{name:"Rear three-quarter"}).click();
- await page.getByRole("img",{name:/rear three-quarter/}).waitFor();
+ await navigate("/rent-a-car/?type=Hatchback&people=4");
+ await page.getByText(/^1 results?$/).waitFor();
+ await page.getByRole("link",{name:"Toyota Vitz",exact:true}).first().click();
  const today=await page.evaluate(()=>new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Karachi"}));
  await page.getByLabel("Name",{exact:true}).fill("Test Traveller");
  await page.getByLabel("Pickup location").fill("Skardu Airport");
@@ -90,8 +88,8 @@ try{
  assert.equal(await page.getByLabel("Return date").evaluate(field=>field.validity.rangeUnderflow),true);
  await page.getByLabel("Return date").fill(today);
  await page.getByRole("button",{name:"Prepare rental enquiry"}).click();
- assert.match(await page.getByLabel("Enquiry text").inputValue(),/Toyota Prado/);
- diagnostics.interactions.push("Vehicle filters, showroom, invalid rental date and rental enquiry");
+ assert.match(await page.getByLabel("Enquiry text").inputValue(),/Toyota Vitz/);
+ diagnostics.interactions.push("Vehicle filters, invalid rental date and rental enquiry");
 
  await navigate("/cuisine/menu/");
  await page.getByLabel("Category").selectOption("Pakistani");
@@ -116,14 +114,14 @@ try{
  await next.click();
  await next.click();
  await next.click();
- await page.getByLabel("Preferred vehicle").selectOption("Toyota Prado");
+ await page.getByLabel("Preferred vehicle").selectOption("Toyota Vitz");
  await next.click();
  await page.getByRole("checkbox",{name:"Traditional Balti dinner",exact:true}).check();
  await next.click();
  await page.getByRole("checkbox",{name:"Photography",exact:true}).check();
  await next.click();
  await page.getByRole("checkbox",{name:"Show illustrative transport and food estimate"}).check();
- assert.match(await page.getByLabel("Enquiry text").inputValue(),/Upper Kachura Lake[\s\S]+Toyota Prado[\s\S]+Traditional Balti dinner/);
+ assert.match(await page.getByLabel("Enquiry text").inputValue(),/Upper Kachura Lake[\s\S]+Toyota Vitz[\s\S]+Traditional Balti dinner/);
  const whatsapp=page.getByRole("link",{name:"Open WhatsApp"});
  if(await whatsapp.count())assert.match(decodeURIComponent(await whatsapp.getAttribute("href")),/Upper Kachura Lake/);
  else await page.getByText("The operator’s WhatsApp number is pending.",{exact:false}).waitFor();

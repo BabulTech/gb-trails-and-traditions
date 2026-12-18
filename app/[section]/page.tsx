@@ -5,12 +5,12 @@ import { foodAreas, foodGuides } from "../food";
 import { Catalog, Gallery, Planner, SeasonExplorer } from "../interactive";
 import { photoCredits, photoNames } from "../photo-names";
 import { metadataFor } from "../seo";
-import { Card, HeaderText, PageIntro, path, Photo, PlanningBanner } from "../ui";
+import { Card, HeaderText, PageIntro, path, Photo, PlanningBanner, WhatsAppButton } from "../ui";
 
 const pages:Record<string,{title:string,eyebrow:string,description:string,image?:string}> = {
  tours:{title:"Gilgit-Baltistan tour packages",eyebrow:"TOURS & EXPERIENCES",description:"Compare sample itineraries for lake days, heritage visits and mountain adventures. Every trip is quoted individually.",image:"river"},
  destinations:{title:"Explore Skardu & beyond",eyebrow:"DESTINATION EXPLORER",description:"From the Kachura lakes and Skardu’s old fort to the valleys and highlands of Gilgit-Baltistan.",image:"satpara"},
- "rent-a-car":{title:"Rent a car in Skardu",eyebrow:"MOUNTAIN TRANSPORT",description:"Compare example vehicle categories for airport transfers, private journeys and group travel.",image:photoNames["prado-front"]?"prado-front":undefined},
+ "rent-a-car":{title:"Rent a car in Skardu",eyebrow:"MOUNTAIN TRANSPORT",description:"Toyota Vitz and Audi available for airport pickups, town trips and VIP travel. Book instantly on WhatsApp.",image:photoNames.audi?"audi":undefined},
  cuisine:{title:"Taste Gilgit-Baltistan",eyebrow:"DESI CUISINE",description:"Explore regional dishes, Pakistani favourites and the meals you can add to a trip enquiry.",image:photoNames.karahi?"karahi":undefined},
  "plan-my-trip":{title:"Build your GB adventure",eyebrow:"PERSONALISED TRIP PLANNER",description:"Choose your route, vehicle and meals, then prepare one enquiry for your whole group."},
  gallery:{title:"Through the mountain lens",eyebrow:"PHOTO GALLERY",description:"Authentic views from Skardu, Baltistan and beyond. Open any photograph for a closer look."},
@@ -36,7 +36,7 @@ export default async function SectionPage({params}:{params:Promise<{section:stri
  return <><PageIntro {...page}/>
  {section==="tours"&&<Catalog kind="tours"/>}
  {section==="destinations"&&<><Catalog kind="destinations"/><section className="wrap section"><HeaderText eyebrow="SEASONAL EXPLORER" title="Choose the time of year"/><SeasonExplorer/></section></>}
- {section==="rent-a-car"&&<Catalog kind="rent-a-car"/>}
+ {section==="rent-a-car"&&<><section className="wrap section"><div className="wa-cta"><div><p className="eyebrow"><span/>BOOK IN ONE MESSAGE</p><h2>Need a car? Message us on WhatsApp.</h2><p>Tell us your pickup point, dates and car. {business.owner} will confirm availability and the rate. Call or WhatsApp {business.phone}.</p></div><WhatsAppButton text={"Hello, I would like to rent a car (Toyota Vitz or Audi). Pickup: , Dates: "}/></div></section><Catalog kind="rent-a-car"/></>}
  {section==="cuisine"&&<><section className="wrap section"><HeaderText eyebrow="AT THE TABLE" title="From our mountain kitchens" description="Explore regional dishes and ask about servings, ingredients and availability before making plans."><a className="button green" href="/cuisine/menu/">Explore the menu <ArrowRight size={16}/></a></HeaderText><div className="food-atlas">{foodAreas.map(area=>{const {dish,note}=foodGuides[area];const item=cuisine.find(entry=>entry.name===dish)!;return <a key={area} className="food-region" href={"/cuisine/menu/?"+new URLSearchParams({area})}><Photo image={item.image} alt=""/><div><h3>{area}</h3><p>{note}</p>{item.illustrated&&<span className="image-credit">AI food illustration</span>}</div></a>;})}</div><h2 className="dining-heading">Dining experiences</h2><div className="notes">{dining.map(name=><article key={name}><h3>{name}</h3><p>Proposed experience · Availability pending</p></article>)}</div><p className="muted"><a href={culture}>GB Tourism cultural overview</a> · Reviewed {reviewed}</p></section></>}
  {section==="plan-my-trip"&&<Planner/>}
  {section==="gallery"&&<section className="wrap section"><Gallery photos={photoCredits.filter(photo=>photo.kind==="destination")}/><p><a href="/photo-credits/" className="text-link">View photo credits <ArrowRight size={16}/></a></p></section>}

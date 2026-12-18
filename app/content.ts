@@ -4,7 +4,8 @@ import { photoNames } from "./photo-names";
 export const business = {
   name: "GB Trails & Traditions",
   tagline: "Explore the mountains. Taste the culture.",
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "",
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP || "923555038007",
+  phone: "0355 5038007",
   owner: "Haider Ali",
   ownerPhoto: "/images/owner.webp",
   emails: ["haideraatish52300@gmail.com","haiderali52300@gmail.com"],
@@ -19,6 +20,7 @@ export const business = {
 export const tourism = "https://www.visitgilgitbaltistan.gov.pk/public/index.php/district/id/3";
 export const culture = "https://visitgilgitbaltistan.gov.pk/public/categories/posts/3/8";
 export const northernGuide = "https://tourism.gov.pk/publications/northern_pak_guidemap.pdf";
+export const whatsappLink = (text: string) => `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(text)}`;
 export const slugify = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/-$/,"");
 export const reviewed = "16 December 2026";
 
@@ -88,17 +90,11 @@ const packages:TourSeed[] = [
 ];
 export const tours = packages.map(([name,days,style,group,priceBand,image,stops,itinerary])=>({name,days,style,group,priceBand,image,stops,itinerary,slug:slugify(name)}));
 export const vehicles = [
- {name:"Toyota Corolla", type:"Sedan", seats:3, bags:2, terrain:"Paved", details:"A compact choice for town transfers and paved valley routes."},
- {name:"Toyota Yaris", type:"Sedan", seats:3, bags:2, terrain:"Paved", details:"A smaller sedan reference for airport and city transfers."},
- {name:"Toyota Prado", type:"4×4", seats:5, bags:3, terrain:"Rough roads", details:"An SUV category to discuss for routes requiring higher clearance."},
- {name:"Toyota Land Cruiser", type:"4×4", seats:5, bags:4, terrain:"Rough roads", details:"A larger SUV reference for private groups with extra bags."},
- {name:"Toyota Fortuner", type:"4×4", seats:5, bags:3, terrain:"Rough roads", details:"An SUV reference for families and private groups."},
- {name:"Toyota Hiace", type:"Van", seats:10, bags:6, terrain:"Paved", details:"A group option for paved routes when luggage capacity is confirmed."},
- {name:"Local 4×4 Jeep", type:"4×4", seats:4, bags:2, terrain:"Rough roads", details:"A local category to enquire about for approved high-clearance transfers."},
- {name:"Coaster", type:"Minibus", seats:18, bags:10, terrain:"Paved", details:"A group transport reference for confirmed paved itineraries."},
+ {name:"Toyota Vitz", type:"Hatchback", seats:4, bags:2, terrain:"Paved", details:"An economical, easy-to-drive hatchback for Skardu town, airport pickups and paved valley routes."},
+ {name:"Audi", type:"Luxury sedan", seats:4, bags:3, terrain:"Paved", details:"A premium sedan for comfortable airport transfers, special occasions and VIP travel on paved routes."},
 ].map(vehicle=>{
  const slug=slugify(vehicle.name);
- const image=slug==="toyota-prado"?"prado-front":slug;
+ const image=slug;
  return {...vehicle,slug,image:photoNames[image]?image:""};
 });
 const areaGroups: Record<string,(typeof foodAreas)[number]> = {

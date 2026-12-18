@@ -235,15 +235,6 @@ export const photoCredits = [
     "licenseUrl": "https://commons.wikimedia.org/wiki/File:Chicken_Karahi.JPG"
   },
   {
-    "image": "prado-interior",
-    "name": "Toyota Land Cruiser Prado J150 interior",
-    "author": "TTTNIS",
-    "kind": "vehicle",
-    "source": "https://commons.wikimedia.org/wiki/File:Toyota_Land_Cruiser_Prado_150_interior.jpg",
-    "license": "Public domain",
-    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Toyota_Land_Cruiser_Prado_150_interior.jpg"
-  },
-  {
     "image": "chunda",
     "name": "Apricot blossoms in Chunda Valley, Skardu",
     "author": "Emraan05",
@@ -267,24 +258,6 @@ export const photoCredits = [
     "author": "Yawar talib",
     "kind": "destination",
     "source": "https://commons.wikimedia.org/wiki/File:Snow_Desert.jpg",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
-  },
-  {
-    "image": "prado-front",
-    "name": "2013 Toyota Land Cruiser Prado front three-quarter view",
-    "author": "Chanokchon",
-    "kind": "vehicle",
-    "source": "https://commons.wikimedia.org/wiki/File:2013_Toyota_Land_Cruiser_Prado_5-Door_Wagon_VX-L.jpg",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
-  },
-  {
-    "image": "prado-rear",
-    "name": "2013 Toyota Land Cruiser Prado rear three-quarter view",
-    "author": "Chanokchon",
-    "kind": "vehicle",
-    "source": "https://commons.wikimedia.org/wiki/File:2013_Toyota_Land_Cruiser_Prado_5-Door_Wagon_VX-L_(Rear).jpg",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
@@ -334,69 +307,6 @@ export const photoCredits = [
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
-    "image": "toyota-corolla",
-    "name": "Toyota Corolla sedan",
-    "author": "Alexander Migl",
-    "kind": "vehicle",
-    "source": "https://commons.wikimedia.org/wiki/File:Toyota_Corolla_(E210)_sedan_IMG_4190.jpg",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
-  },
-  {
-    "image": "toyota-yaris",
-    "name": "Toyota Yaris ATIV sedan",
-    "author": "M.rJirapat",
-    "kind": "vehicle",
-    "source": "https://commons.wikimedia.org/wiki/File:2017_Toyota_Yaris_ATIV_1.2_E_Front.jpg",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
-  },
-  {
-    "image": "toyota-land-cruiser",
-    "name": "Toyota Land Cruiser 200",
-    "author": "Ethan Llamas",
-    "kind": "vehicle",
-    "source": "https://commons.wikimedia.org/wiki/File:Toyota_Land_Cruiser_200_4.5_VX_V8_Black_-_front.jpg",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
-  },
-  {
-    "image": "toyota-fortuner",
-    "name": "Toyota Fortuner",
-    "author": "M.rJirapat",
-    "kind": "vehicle",
-    "source": "https://commons.wikimedia.org/wiki/File:Toyota_Fortuner_(AN160)_Front.jpg",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
-  },
-  {
-    "image": "toyota-hiace",
-    "name": "Toyota HiAce van",
-    "author": "円周率３パーセント",
-    "kind": "vehicle",
-    "source": "https://commons.wikimedia.org/wiki/File:First_facelift_white_Toyota_HiAce_H200_in_Japan.jpg",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
-  },
-  {
-    "image": "local-4-4-jeep",
-    "name": "Jeep CJ-5, representative high-clearance 4×4",
-    "author": "Genesiser",
-    "kind": "vehicle",
-    "source": "https://commons.wikimedia.org/wiki/File:Jeep_CJ-5_org.jpg",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "image": "coaster",
-    "name": "Toyota Coaster minibus",
-    "author": "Bidgee",
-    "kind": "vehicle",
-    "source": "https://commons.wikimedia.org/wiki/File:Toyota_Coaster_(Front_view).jpg",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
-  },
-  {
     "image": "momos",
     "name": "Dumplings (momos) in Gilgit",
     "author": "Kskhh",
@@ -431,7 +341,25 @@ export const photoCredits = [
     "source": "https://commons.wikimedia.org/wiki/File:IndianChickenCurry.jpg",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "image": "toyota-vitz",
+    "name": "Toyota Vitz hatchback",
+    "author": "Mytho88",
+    "kind": "vehicle",
+    "source": "https://commons.wikimedia.org/wiki/File:2008_Toyota_Vitz_01.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "image": "audi",
+    "name": "Audi A4 sedan",
+    "author": "EurovisionNim",
+    "kind": "vehicle",
+    "source": "https://commons.wikimedia.org/wiki/File:2017_Audi_A4_(8W)_sport_quattro_sedan_(2018-10-19)_01.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
   }
 ];
 export const photoNames:Record<string,string> = Object.fromEntries(photoCredits.map(photo=>[photo.image,photo.name]));
-export const vehicleViews:Record<string,{label:string,image:string}[]> = { "toyota-prado": [{"label":"Front three-quarter","image":"prado-front"},{"label":"Rear three-quarter","image":"prado-rear"},{"label":"Interior (same generation)","image":"prado-interior"}] };
+export const vehicleViews:Record<string,{label:string,image:string}[]> = { "toyota-prado": [] };

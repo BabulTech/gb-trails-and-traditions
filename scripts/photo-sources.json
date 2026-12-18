@@ -43,14 +43,6 @@
     "food"
   ],
   [
-    "prado-interior",
-    "Toyota Land Cruiser Prado J150 interior",
-    "Toyota Land Cruiser Prado 150 interior.jpg",
-    "TTTNIS",
-    "PD",
-    "vehicle"
-  ],
-  [
     "chunda",
     "Apricot blossoms in Chunda Valley, Skardu",
     "Chunda Valley during Apricot Blossom season in Skardu Baltistan.jpg",
@@ -70,22 +62,6 @@
     "Snow Desert.jpg",
     "Yawar talib",
     "4.0"
-  ],
-  [
-    "prado-front",
-    "2013 Toyota Land Cruiser Prado front three-quarter view",
-    "2013 Toyota Land Cruiser Prado 5-Door Wagon VX-L.jpg",
-    "Chanokchon",
-    "4.0",
-    "vehicle"
-  ],
-  [
-    "prado-rear",
-    "2013 Toyota Land Cruiser Prado rear three-quarter view",
-    "2013 Toyota Land Cruiser Prado 5-Door Wagon VX-L (Rear).jpg",
-    "Chanokchon",
-    "4.0",
-    "vehicle"
   ],
   [
     "biryani",
@@ -124,62 +100,6 @@
     "3.0"
   ],
   [
-    "toyota-corolla",
-    "Toyota Corolla sedan",
-    "Toyota Corolla (E210) sedan IMG 4190.jpg",
-    "Alexander Migl",
-    "4.0",
-    "vehicle"
-  ],
-  [
-    "toyota-yaris",
-    "Toyota Yaris ATIV sedan",
-    "2017 Toyota Yaris ATIV 1.2 E Front.jpg",
-    "M.rJirapat",
-    "4.0",
-    "vehicle"
-  ],
-  [
-    "toyota-land-cruiser",
-    "Toyota Land Cruiser 200",
-    "Toyota Land Cruiser 200 4.5 VX V8 Black - front.jpg",
-    "Ethan Llamas",
-    "4.0",
-    "vehicle"
-  ],
-  [
-    "toyota-fortuner",
-    "Toyota Fortuner",
-    "Toyota Fortuner (AN160) Front.jpg",
-    "M.rJirapat",
-    "4.0",
-    "vehicle"
-  ],
-  [
-    "toyota-hiace",
-    "Toyota HiAce van",
-    "First facelift white Toyota HiAce H200 in Japan.jpg",
-    "円周率３パーセント",
-    "4.0",
-    "vehicle"
-  ],
-  [
-    "local-4-4-jeep",
-    "Jeep CJ-5, representative high-clearance 4×4",
-    "Jeep CJ-5 org.jpg",
-    "Genesiser",
-    "3.0",
-    "vehicle"
-  ],
-  [
-    "coaster",
-    "Toyota Coaster minibus",
-    "Toyota Coaster (Front view).jpg",
-    "Bidgee",
-    "BY-3.0",
-    "vehicle"
-  ],
-  [
     "momos",
     "Dumplings (momos) in Gilgit",
     "Dumplings of Gilgit.jpg",
@@ -210,5 +130,21 @@
     "CapableCanad!an1220",
     "4.0",
     "food"
+  ],
+  [
+    "toyota-vitz",
+    "Toyota Vitz hatchback",
+    "2008 Toyota Vitz 01.jpg",
+    "Mytho88",
+    "3.0",
+    "vehicle"
+  ],
+  [
+    "audi",
+    "Audi A4 sedan",
+    "2017 Audi A4 (8W) sport quattro sedan (2018-10-19) 01.jpg",
+    "EurovisionNim",
+    "4.0",
+    "vehicle"
   ]
 ]

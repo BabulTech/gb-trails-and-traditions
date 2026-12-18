@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
 import { ArrowRight, CarFront, MapPin, Users } from "lucide-react";
-import { cuisine, cuisineArea, destinations, guides, northernGuide, reviewed, tourism, tours, vehicles } from "../../content";
+import { business, cuisine, cuisineArea, destinations, guides, northernGuide, reviewed, tourism, tours, vehicles } from "../../content";
 import { Catalog, Enquiry, Gallery, MealEnquiry, Rental, Showroom } from "../../interactive";
 import { foodSources } from "../../food";
 import { guideNotes } from "../../guide-notes";
 import { photoCredits, vehicleViews } from "../../photo-names";
 import { metadataFor } from "../../seo";
-import { Card, HeaderText, PageIntro, path } from "../../ui";
+import { Card, HeaderText, PageIntro, path, WhatsAppButton } from "../../ui";
 
 const sources={destinations,tours,"rent-a-car":vehicles,cuisine,guides};
 type Section=keyof typeof sources;
@@ -53,7 +53,7 @@ export default async function Detail({params}:{params:Promise<{section:string,sl
  if(section==="rent-a-car"){
   const vehicle=vehicles.find(item=>item.slug===slug);
   if(!vehicle)notFound();
-  return <>{intro(vehicle.name,"rent-a-car",vehicle.details)}<section className="wrap section detail-grid"><article className="prose"><h2>Reference vehicle showroom</h2><Showroom views={vehicleViews[vehicle.slug]??(vehicle.image?[{label:"Reference photo",image:vehicle.image}]:[])}/><p>Example specification. Confirm seating, luggage, AC, transmission and the exact model with the operator.</p><h2>Rental enquiry</h2><Rental vehicle={vehicle}/></article><aside className="booking"><CarFront/><h2>{vehicle.type}</h2><p>{vehicle.seats} passengers · {vehicle.bags} bags</p><p>Terrain category: {vehicle.terrain}</p><p>Ask about airport pickup, driver availability, fuel, route suitability and rental conditions.</p><strong>Request a quote</strong></aside></section></>;
+  return <>{intro(vehicle.name,"rent-a-car",vehicle.details)}<section className="wrap section detail-grid"><article className="prose"><div className="actions"><WhatsAppButton text={`Hello, I would like to book the ${vehicle.name}. Pickup: , Dates: `} label={"Book "+vehicle.name+" on WhatsApp"}/></div><h2>Vehicle photos</h2><Showroom views={vehicleViews[vehicle.slug]??(vehicle.image?[{label:"Reference photo",image:vehicle.image}]:[])}/><p>Example specification. Confirm seating, luggage, AC, transmission and the exact model with the operator.</p><h2>Rental enquiry</h2><Rental vehicle={vehicle}/></article><aside className="booking"><CarFront/><h2>{vehicle.type}</h2><p>{vehicle.seats} passengers · {vehicle.bags} bags</p><p>Terrain category: {vehicle.terrain}</p><p>Ask about airport pickup, driver availability, fuel, route suitability and rental conditions.</p><WhatsAppButton text={`Hello, I would like to book the ${vehicle.name}. Pickup: , Dates: `}/><p className="muted">Or call {business.phone}</p></aside></section></>;
  }
  if(section==="cuisine"){
   const dish=cuisine.find(item=>item.slug===slug);

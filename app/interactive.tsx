@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowRight, CarFront, Check, Compass, Menu, Search, Utensils, X } from "lucide-react";
+import { WhatsAppButton } from "./ui";
 import { business, cuisine, destinations, dining, seasons, tours, vehicles } from "./content";
 import { foodAreas } from "./food";
 import { Brand, Card, nav, path, Photo } from "./ui";
@@ -95,7 +96,7 @@ function CatalogResults({kind,query}:{kind:"destinations"|"tours"|"rent-a-car"|"
  {kind==="cuisine"&&(query?.get("people")||query?.get("preference"))&&<p>Dining preferences: {[query.get("people")&&query.get("people")+" guests",query.get("preference")].filter(Boolean).join(" · ")}</p>}
  <div className="results-bar"><p role="status">{results.length} {results.length===1?"result":"results"}</p>{kind==="tours"&&<button className="button outline" disabled={compare.length<2} onClick={()=>setShowCompare(!showCompare)}>{showCompare?"Close comparison":`Compare (${compare.length}/3)`}</button>}</div>
  {showCompare&&compare.length>=2&&<div className="compare" aria-label="Tour comparison">{tours.filter(tour=>compare.includes(tour.slug)).map(tour=><article key={tour.slug}><h3><a href={path("tours",tour.slug)}>{tour.name}</a></h3><p>{tour.days} days · {tour.group} travellers</p><p>{tour.style} · {tour.priceBand}</p><p>{tour.stops.join(" · ")}</p><p>Transport, lodging and meals quoted on request.</p></article>)}</div>}
- {results.length===0?<p>Try widening your filters or editing your search.</p>:<div className="cards">{results.map(item=><Card key={item.slug} title={item.name} image={item.image} href={item.href} tag={item.tag}><p>{item.details}</p>{"areas" in item&&<><p className="food-area">{item.areas.join(" · ")||"Pakistani favourites"}</p>{item.illustrated&&<p className="image-credit">AI food illustration</p>}</>}{kind==="tours"&&<label className="check"><input type="checkbox" checked={compare.includes(item.slug)} disabled={compare.length>=3&&!compare.includes(item.slug)} onChange={event=>setCompare(event.target.checked?[...compare,item.slug]:compare.filter(value=>value!==item.slug))}/> Compare</label>}</Card>)}</div>}
+ {results.length===0?<p>Try widening your filters or editing your search.</p>:<div className="cards">{results.map(item=><Card key={item.slug} title={item.name} image={item.image} href={item.href} tag={item.tag}><p>{item.details}</p>{"areas" in item&&<><p className="food-area">{item.areas.join(" · ")||"Pakistani favourites"}</p>{item.illustrated&&<p className="image-credit">AI food illustration</p>}</>}{kind==="rent-a-car"&&<WhatsAppButton text={`Hello, I would like to book the ${item.name}. Pickup: , Dates: `} label={"Book "+item.name}/>}{kind==="tours"&&<label className="check"><input type="checkbox" checked={compare.includes(item.slug)} disabled={compare.length>=3&&!compare.includes(item.slug)} onChange={event=>setCompare(event.target.checked?[...compare,item.slug]:compare.filter(value=>value!==item.slug))}/> Compare</label>}</Card>)}</div>}
  {kind==="cuisine"&&<a className="button green" href={"/plan-my-trip/?"+new URLSearchParams({food:query?.get("preference")??"",people:query?.get("people")??""}).toString()}>Plan a dining enquiry <ArrowRight size={17}/></a>}</section>;
 }
 
@@ -156,7 +157,7 @@ function PlannerForm({query}:{query?:URLSearchParams}){
  }
  const labels=[["Destinations",data.places.join(", ")],["Travel dates",data.start],["Number of travellers",`${data.people} (${data.traveller})`],["Trip duration",`${data.days} days`],["Accommodation",data.stay],["Preferred vehicle",data.vehicle],["Food experiences",data.food.join(", ")],["Additional activities",data.activities.join(", ")],["Estimated budget",data.budget],["Special requirements",data.requirements]];
  const message="Hello, I would like to plan a customised Gilgit-Baltistan trip.\n\n"+labels.map(([label,value])=>`${label}: ${value||"Please advise"}`).join("\n")+"\n\nPlease confirm availability and provide a final quotation.";
- const vehicleSampleRates:Record<string,number>={"Toyota Corolla":6000,"Toyota Prado":15000,"Toyota Hiace":18000};
+ const vehicleSampleRates:Record<string,number>={};
  const vehicleExample=(vehicleSampleRates[data.vehicle]??0)*data.days;
  const foodExample=data.food.length?1200*data.people*data.days:0;
  const money=(value:number)=>"PKR "+value.toLocaleString("en-PK");
