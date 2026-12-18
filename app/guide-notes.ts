@@ -8,7 +8,7 @@ export const guideNotes:Record<string,{heading:string,copy:string}[]> = {
   {heading:"Confirm the transfer details",copy:"Tell the driver the children’s ages and how many large bags you have. Confirm appropriate seating and where you can pause for food or restrooms."},
  ],
  "traditional-foods-to-try-in-gilgit-baltistan":[
-  {heading:"Choose a few dishes to share",copy:"Ask about a noodle dish such as Balay, steamed Mamtu and a bread or fruit accompaniment. A shared meal lets the kitchen explain local preparation and substitutions."},
+  {heading:"Choose a few dishes to share",copy:"Ask about a noodle dish such as Balay, steamed Momos (Mamtu) and a bread or fruit accompaniment. A shared meal lets the kitchen explain local preparation and substitutions."},
   {heading:"Ask how the meal is prepared",copy:"Bring a written list of dietary requirements. Confirm fillings, broths, cooking fats and whether the kitchen can safely handle an allergy."},
  ],
  "choosing-the-right-vehicle-for-mountain-travel":[

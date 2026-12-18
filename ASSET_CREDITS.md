@@ -48,5 +48,9 @@ All photography is stored under public/images. Files are resized and format-conv
 | toyota-hiace.webp, toyota-hiace-small.webp | Toyota HiAce van | 円周率３パーセント | [Original](https://commons.wikimedia.org/wiki/File:First_facelift_white_Toyota_HiAce_H200_in_Japan.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | local-4-4-jeep.webp, local-4-4-jeep-small.webp | Jeep CJ-5, representative high-clearance 4×4 | Genesiser | [Original](https://commons.wikimedia.org/wiki/File:Jeep_CJ-5_org.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | coaster.webp, coaster-small.webp | Toyota Coaster minibus | Bidgee | [Original](https://commons.wikimedia.org/wiki/File:Toyota_Coaster_(Front_view).jpg) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| momos.webp, momos-small.webp | Dumplings (momos) in Gilgit | Kskhh | [Original](https://commons.wikimedia.org/wiki/File:Dumplings_of_Gilgit.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| pulao.webp, pulao-small.webp | Pulao with peas | Hartej.hundal | [Original](https://commons.wikimedia.org/wiki/File:Matar_Pulao%2C_boondi_raita%2C_dry_roasted-papad.JPG) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| spinach-chicken.webp, spinach-chicken-small.webp | Meat cooked with spinach (saag) | Schellack at English Wikipedia | [Original](https://commons.wikimedia.org/wiki/File:Mutton_saag.jpg) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| moskot-chicken.webp, moskot-chicken-small.webp | Chicken curry | CapableCanad!an1220 | [Original](https://commons.wikimedia.org/wiki/File:IndianChickenCurry.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
 Manrope and Playfair Display are served locally via Fontsource under their bundled SIL Open Font License.

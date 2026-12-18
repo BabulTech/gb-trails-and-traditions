@@ -395,6 +395,42 @@ export const photoCredits = [
     "source": "https://commons.wikimedia.org/wiki/File:Toyota_Coaster_(Front_view).jpg",
     "license": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  {
+    "image": "momos",
+    "name": "Dumplings (momos) in Gilgit",
+    "author": "Kskhh",
+    "kind": "food",
+    "source": "https://commons.wikimedia.org/wiki/File:Dumplings_of_Gilgit.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "image": "pulao",
+    "name": "Pulao with peas",
+    "author": "Hartej.hundal",
+    "kind": "food",
+    "source": "https://commons.wikimedia.org/wiki/File:Matar_Pulao%2C_boondi_raita%2C_dry_roasted-papad.JPG",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "image": "spinach-chicken",
+    "name": "Meat cooked with spinach (saag)",
+    "author": "Schellack at English Wikipedia",
+    "kind": "food",
+    "source": "https://commons.wikimedia.org/wiki/File:Mutton_saag.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  {
+    "image": "moskot-chicken",
+    "name": "Chicken curry",
+    "author": "CapableCanad!an1220",
+    "kind": "food",
+    "source": "https://commons.wikimedia.org/wiki/File:IndianChickenCurry.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
   }
 ];
 export const photoNames:Record<string,string> = Object.fromEntries(photoCredits.map(photo=>[photo.image,photo.name]));

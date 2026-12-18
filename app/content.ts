@@ -5,6 +5,14 @@ export const business = {
   name: "GB Trails & Traditions",
   tagline: "Explore the mountains. Taste the culture.",
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "",
+  owner: "Haider Ali",
+  ownerPhoto: "/images/owner.webp",
+  emails: ["haideraatish52300@gmail.com","haiderali52300@gmail.com"],
+  socials: [
+    {label:"Facebook", href:"https://www.facebook.com/haider.aatish.52300"},
+    {label:"TikTok", href:"https://vm.tiktok.com/ZS9afPHXmPjUE-lS5W0/"},
+    {label:"Instagram", href:"https://www.instagram.com/moose.88299"},
+  ],
   url: process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "",
 };
 
