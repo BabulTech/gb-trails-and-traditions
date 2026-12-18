@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import { usePathname } from "next/navigation";
 import { ArrowRight, CarFront, Check, Compass, Menu, Search, Utensils, X } from "lucide-react";
 import { business, cuisine, destinations, dining, seasons, tours, vehicles } from "./content";
-import { photoNames } from "./photo-names";
+import { foodAreas } from "./food";
 import { Brand, Card, nav, path, Photo } from "./ui";
 
 export function Navigation(){
@@ -66,7 +66,7 @@ export function Catalog({kind}:{kind:"destinations"|"tours"|"rent-a-car"|"cuisin
 function CatalogResults({kind,query}:{kind:"destinations"|"tours"|"rent-a-car"|"cuisine",query?:URLSearchParams}){
  const [search,setSearch]=useState("");
  const [filter,setFilter]=useState(query?.get(kind==="tours"?"destination":kind==="rent-a-car"?"type":"filter")??"");
- const [category,setCategory]=useState("");
+ const [category,setCategory]=useState(query?.get("area")??"");
  const [budget,setBudget]=useState("");
  const [days,setDays]=useState(query?.get("days")??"");
  const [people,setPeople]=useState(query?.get("people")??"");
@@ -77,14 +77,15 @@ function CatalogResults({kind,query}:{kind:"destinations"|"tours"|"rent-a-car"|"
  const results=useMemo(()=>{
   const source=kind==="destinations"?destinations.filter(place=>(!filter||(filter==="Skardu & nearby"?["Skardu","Skardu & Astore","Deosai","Rondu","Shigar","Ghanche","Kharmang"].includes(place.area):filter===place.area))&&(!category||category===place.category)).sort((a,b)=>Number(Boolean(b.image))-Number(Boolean(a.image))).map(place=>({...place,tag:place.area,details:place.description,href:path(kind,place.slug)})):
   kind==="tours"?tours.filter(tour=>(!filter||tour.stops.includes(filter))&&(!category||tour.style===category)&&(!days||tour.days===Number(days))&&(!people||Number(tour.group.split("–").at(-1))>=Number(people))&&(!budget||tour.priceBand===budget)).sort((a,b)=>order==="short"?a.days-b.days:order==="long"?b.days-a.days:0).map(tour=>({...tour,tag:tour.style,details:`${tour.days} days · ${tour.group} travellers · ${tour.stops.join(", ")}`,href:path(kind,tour.slug)})):
-  kind==="rent-a-car"?vehicles.filter(vehicle=>(!filter||vehicle.type===filter)&&(!category||vehicle.terrain===category)&&(!people||vehicle.seats>=Number(people))&&(!bags||vehicle.bags>=Number(bags))).map(vehicle=>({...vehicle,image:vehicle.slug==="toyota-prado"&&photoNames["prado-front"]?"prado-front":"",tag:vehicle.type,details:`Example capacity: ${vehicle.seats} travellers · ${vehicle.bags} bags · ${vehicle.terrain}`,href:path(kind,vehicle.slug)+(query?.size?"?"+query.toString():"")})):
-  cuisine.filter(dish=>!filter||dish.origin===filter||dish.category===filter).map(dish=>({...dish,tag:dish.origin,details:dish.description,href:path(kind,dish.slug)}));
+  kind==="rent-a-car"?vehicles.filter(vehicle=>(!filter||vehicle.type===filter)&&(!category||vehicle.terrain===category)&&(!people||vehicle.seats>=Number(people))&&(!bags||vehicle.bags>=Number(bags))).map(vehicle=>({...vehicle,tag:vehicle.type,details:`Example capacity: ${vehicle.seats} travellers · ${vehicle.bags} bags · ${vehicle.terrain}`,href:path(kind,vehicle.slug)+(query?.size?"?"+query.toString():"")})):
+  cuisine.filter(dish=>(!filter||dish.origin===filter||dish.category===filter)&&(!category||dish.areas.some(area=>area===category))).map(dish=>({...dish,tag:dish.category,details:dish.description,href:path(kind,dish.slug)}));
   const term=search.trim().toLowerCase();
-  return source.filter(item=>(item.name+" "+item.details+" "+item.tag).toLowerCase().includes(term));
+  return source.filter(item=>(item.name+" "+item.details+" "+item.tag+("areas" in item?" "+item.areas.join(" "):"")).toLowerCase().includes(term));
  },[kind,filter,category,days,people,bags,budget,search,order,query]);
  const filterOptions=kind==="destinations"?["Skardu & nearby",...unique(destinations.map(place=>place.area))]:kind==="tours"?unique(tours.flatMap(tour=>tour.stops)):kind==="rent-a-car"?unique(vehicles.map(vehicle=>vehicle.type)):unique(cuisine.flatMap(dish=>[dish.origin,dish.category]));
  const categoryOptions=kind==="destinations"?unique(destinations.map(place=>place.category)):kind==="tours"?unique(tours.map(tour=>tour.style)):unique(vehicles.map(vehicle=>vehicle.terrain));
- return <section className="wrap section catalog"><div className="filters"><label>Search<input type="search" value={search} onChange={event=>setSearch(event.target.value)} placeholder="Search by name or place"/></label><Select label={kind==="destinations"?"Area":kind==="tours"?"Destination":"Category"} value={filter} onChange={setFilter} options={filterOptions}/>{kind!=="cuisine"&&<Select label={kind==="rent-a-car"?"Terrain":"Style"} value={category} onChange={setCategory} options={categoryOptions}/>}
+ return <section className="wrap section catalog"><div className="filters"><label>Search<input type="search" value={search} onChange={event=>setSearch(event.target.value)} placeholder="Search by name or place"/></label><Select label={kind==="destinations"?"Area":kind==="tours"?"Destination":"Category"} value={filter} onChange={setFilter} options={filterOptions}/>{kind==="cuisine"&&<Select label="Explore by area" value={category} onChange={setCategory} options={[...foodAreas]}/>}
+ {kind!=="cuisine"&&<Select label={kind==="rent-a-car"?"Terrain":"Style"} value={category} onChange={setCategory} options={categoryOptions}/>}
  {kind==="tours"&&<><Select label="Duration" value={days} onChange={setDays} options={["3","4","5","7"]}/><Select label="Quote tier" value={budget} onChange={setBudget} options={["Essentials","Comfort","Extended"]}/><Select label="Sort by" value={order} onChange={setOrder} placeholder="Featured" options={[["short","Shortest first"],["long","Longest first"]]}/></>}
  {(kind==="rent-a-car"||kind==="tours")&&<label>{kind==="tours"?"Travellers":"Passengers"}<input type="number" min="1" max="40" value={people} onChange={event=>setPeople(event.target.value)} placeholder="Any"/></label>}
  {kind==="rent-a-car"&&<label>Large bags<input type="number" min="0" max="30" value={bags} onChange={event=>setBags(event.target.value)} placeholder="Any"/></label>}
@@ -94,7 +95,7 @@ function CatalogResults({kind,query}:{kind:"destinations"|"tours"|"rent-a-car"|"
  {kind==="cuisine"&&(query?.get("people")||query?.get("preference"))&&<p>Dining preferences: {[query.get("people")&&query.get("people")+" guests",query.get("preference")].filter(Boolean).join(" · ")}</p>}
  <div className="results-bar"><p role="status">{results.length} {results.length===1?"result":"results"}</p>{kind==="tours"&&<button className="button outline" disabled={compare.length<2} onClick={()=>setShowCompare(!showCompare)}>{showCompare?"Close comparison":`Compare (${compare.length}/3)`}</button>}</div>
  {showCompare&&compare.length>=2&&<div className="compare" aria-label="Tour comparison">{tours.filter(tour=>compare.includes(tour.slug)).map(tour=><article key={tour.slug}><h3><a href={path("tours",tour.slug)}>{tour.name}</a></h3><p>{tour.days} days · {tour.group} travellers</p><p>{tour.style} · {tour.priceBand}</p><p>{tour.stops.join(" · ")}</p><p>Transport, lodging and meals quoted on request.</p></article>)}</div>}
- {results.length===0?<p>Try widening your filters or editing your search.</p>:<div className="cards">{results.map(item=><Card key={item.slug} title={item.name} image={item.image} href={item.href} tag={item.tag}><p>{item.details}</p>{kind==="tours"&&<label className="check"><input type="checkbox" checked={compare.includes(item.slug)} disabled={compare.length>=3&&!compare.includes(item.slug)} onChange={event=>setCompare(event.target.checked?[...compare,item.slug]:compare.filter(value=>value!==item.slug))}/> Compare</label>}</Card>)}</div>}
+ {results.length===0?<p>Try widening your filters or editing your search.</p>:<div className="cards">{results.map(item=><Card key={item.slug} title={item.name} image={item.image} href={item.href} tag={item.tag}><p>{item.details}</p>{"areas" in item&&<><p className="food-area">{item.areas.join(" · ")||"Pakistani favourites"}</p>{item.illustrated&&<p className="image-credit">AI food illustration</p>}</>}{kind==="tours"&&<label className="check"><input type="checkbox" checked={compare.includes(item.slug)} disabled={compare.length>=3&&!compare.includes(item.slug)} onChange={event=>setCompare(event.target.checked?[...compare,item.slug]:compare.filter(value=>value!==item.slug))}/> Compare</label>}</Card>)}</div>}
  {kind==="cuisine"&&<a className="button green" href={"/plan-my-trip/?"+new URLSearchParams({food:query?.get("preference")??"",people:query?.get("people")??""}).toString()}>Plan a dining enquiry <ArrowRight size={17}/></a>}</section>;
 }
 

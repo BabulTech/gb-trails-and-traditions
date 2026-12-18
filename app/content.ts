@@ -1,3 +1,4 @@
+import { dishes, foodAreas } from "./food";
 import { photoNames } from "./photo-names";
 
 export const business = {
@@ -87,29 +88,19 @@ export const vehicles = [
  {name:"Toyota Hiace", type:"Van", seats:10, bags:6, terrain:"Paved", details:"A group option for paved routes when luggage capacity is confirmed."},
  {name:"Local 4×4 Jeep", type:"4×4", seats:4, bags:2, terrain:"Rough roads", details:"A local category to enquire about for approved high-clearance transfers."},
  {name:"Coaster", type:"Minibus", seats:18, bags:10, terrain:"Paved", details:"A group transport reference for confirmed paved itineraries."},
-].map(vehicle=>({...vehicle,slug:slugify(vehicle.name)}));
-const dishes: [string,string,string,string][] = [
- ["Mamtu","Regional","Snacks","Steamed dumplings with a seasoned filling. Ask your host about meat and dough."],
- ["Chapshuro","Regional","Main course","A filled flatbread associated with Hunza and Nagar. The official regional overview describes a minced meat filling."],
- ["Balay","Regional","Main course","A Balti-style noodle soup commonly made with meat broth."],
- ["Prapo","Regional","Main course","A Balti noodle dish with local variations. Ask how the sauce is prepared."],
- ["Marzan","Regional","Breakfast","A preparation of wheat dough served with apricot oil in the regional tourism description."],
- ["Gyaling or Gral","Regional","Breakfast","Thin wheat bread, served with accompaniments that vary by household."],
- ["Diram Phitti","Regional","Breakfast","A traditional sprouted-wheat preparation associated with Hunza."],
- ["Namkeen Tea","Regional","Drinks","Salted tea with preparations that vary by household and locality."],
- ["Apricot preserves","Regional","Snacks","A way to serve local apricots beyond the summer harvest."],
- ["Trout","Regional","Main course","Ask about the fish source, preparation and current availability."],
- ["Chicken Karahi","Pakistani","Main course","Chicken cooked in a karahi with a tomato and spice base."],
- ["Mutton Karahi","Pakistani","Main course","Mutton cooked in a karahi, often ordered for sharing."],
- ["Biryani","Pakistani","Main course","Layered seasoned rice with a preparation confirmed by the kitchen."],
- ["BBQ","Pakistani","Main course","Grilled dishes to discuss for a group meal."],
- ["Daal","Pakistani","Vegetarian","Lentils served with rice or bread. Confirm the cooking fat and stock."],
- ["Traditional Breakfast","Pakistani","Breakfast","Discuss bread, eggs and tea with the kitchen."],
- ["Family Platters","Pakistani","Family meals","Shared dishes for a group, planned around headcount and dietary needs."],
- ["Chai","Pakistani","Drinks","Milk tea served according to the kitchen’s preparation."],
-];
-const dishPhotos:Record<string,string> = { "Chicken Karahi":"karahi", Biryani:"biryani" };
-export const cuisine = dishes.map(([name,origin,category,description])=>({name,origin,category,description,slug:slugify(name),image:photoNames[dishPhotos[name]]?dishPhotos[name]:""}));
+].map(vehicle=>{
+ const slug=slugify(vehicle.name);
+ const image=slug==="toyota-prado"?"prado-front":slug;
+ return {...vehicle,slug,image:photoNames[image]?image:""};
+});
+const areaGroups: Record<string,(typeof foodAreas)[number]> = {
+ Ghanche:"Khaplu & Ghanche", Astore:"Astore & Deosai", Deosai:"Astore & Deosai",
+ "Skardu & Astore":"Astore & Deosai", Rondu:"Skardu", Diamer:"Diamer & Fairy Meadows",
+};
+export const cuisineArea = (area:string) => areaGroups[area] ?? foodAreas.find(item=>item===area);
+export const cuisine = dishes.map(([name,category,description,image,areas,illustrated=true])=>({
+ name,category,description,image,areas,illustrated,origin:areas.length?"Regional":"Pakistani",slug:slugify(name),
+}));
 export const dining = ["Traditional Balti dinner","Hunza food tasting","Village-style breakfast","Mountain picnic","Traditional cooking experience","Family desi feast","Local hospitality experience"];
 export const seasons = [
  {name:"Spring", months:"March–May", image:photoNames.chunda?"chunda":"passu", location:photoNames.chunda?"Apricot blossoms · Chunda Valley":"Passu Cones · April", note:"Visit lower valleys for orchard walks. Blossom timing shifts with elevation and weather.", stops:["Chunda Valley","Hunza","Passu Cones"]},

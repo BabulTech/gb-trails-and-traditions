@@ -1,10 +1,11 @@
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
-import { business, culture, dining, guides, reviewed } from "../content";
+import { business, culture, cuisine, dining, guides, reviewed } from "../content";
+import { foodAreas, foodGuides } from "../food";
 import { Catalog, Gallery, Planner, SeasonExplorer } from "../interactive";
 import { photoCredits, photoNames } from "../photo-names";
 import { metadataFor } from "../seo";
-import { Card, HeaderText, PageIntro, path, PlanningBanner } from "../ui";
+import { Card, HeaderText, PageIntro, path, Photo, PlanningBanner } from "../ui";
 
 const pages:Record<string,{title:string,eyebrow:string,description:string,image?:string}> = {
  tours:{title:"Gilgit-Baltistan tour packages",eyebrow:"TOURS & EXPERIENCES",description:"Compare sample itineraries for lake days, heritage visits and mountain adventures. Every trip is quoted individually.",image:"river"},
@@ -36,7 +37,7 @@ export default async function SectionPage({params}:{params:Promise<{section:stri
  {section==="tours"&&<Catalog kind="tours"/>}
  {section==="destinations"&&<><Catalog kind="destinations"/><section className="wrap section"><HeaderText eyebrow="SEASONAL EXPLORER" title="Choose the time of year"/><SeasonExplorer/></section></>}
  {section==="rent-a-car"&&<Catalog kind="rent-a-car"/>}
- {section==="cuisine"&&<><section className="wrap section"><HeaderText eyebrow="AT THE TABLE" title="From our mountain kitchens" description="Explore regional dishes and ask about servings, ingredients and availability before making plans."><a className="button green" href="/cuisine/menu/">Explore the menu <ArrowRight size={16}/></a></HeaderText><div className="notes">{dining.map(name=><article key={name}><h3>{name}</h3><p>Proposed experience · Availability pending</p></article>)}</div><p className="muted"><a href={culture}>GB Tourism cultural overview</a> · Reviewed {reviewed}</p></section></>}
+ {section==="cuisine"&&<><section className="wrap section"><HeaderText eyebrow="AT THE TABLE" title="From our mountain kitchens" description="Explore regional dishes and ask about servings, ingredients and availability before making plans."><a className="button green" href="/cuisine/menu/">Explore the menu <ArrowRight size={16}/></a></HeaderText><div className="food-atlas">{foodAreas.map(area=>{const {dish,note}=foodGuides[area];const item=cuisine.find(entry=>entry.name===dish)!;return <a key={area} className="food-region" href={"/cuisine/menu/?"+new URLSearchParams({area})}><Photo image={item.image} alt=""/><div><h3>{area}</h3><p>{note}</p><span className="image-credit">AI food illustration</span></div></a>;})}</div><h2 className="dining-heading">Dining experiences</h2><div className="notes">{dining.map(name=><article key={name}><h3>{name}</h3><p>Proposed experience · Availability pending</p></article>)}</div><p className="muted"><a href={culture}>GB Tourism cultural overview</a> · Reviewed {reviewed}</p></section></>}
  {section==="plan-my-trip"&&<Planner/>}
  {section==="gallery"&&<section className="wrap section"><Gallery photos={photoCredits.filter(photo=>photo.kind==="destination")}/><p><a href="/photo-credits/" className="text-link">View photo credits <ArrowRight size={16}/></a></p></section>}
  {section==="guides"&&<section className="wrap section cards">{guides.map(guide=><Card key={guide.slug} title={guide.name} image={guide.image} href={path("guides",guide.slug)} tag="Travel guide"><p>{guide.description}</p></Card>)}</section>}

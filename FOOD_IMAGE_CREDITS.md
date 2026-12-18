@@ -1,0 +1,13 @@
+# Food illustrations
+
+The 18 food illustrations are stored under `public/images/food-*.webp` with small variants. They were created with the built-in ImageGen tool as two contact sheets, then cropped and optimized. Menu cards and detail pages label them as AI food illustrations. Chicken Karahi and Biryani use the credited source photographs in [Asset credits](ASSET_CREDITS.md).
+
+## Generation prompts
+
+### Contact sheet 1
+
+Create a single seamless 3 columns x 3 rows contact sheet of NINE physically separate photorealistic editorial food photographs, square overall. Equal exact thirds, no gaps, no borders, each centered with room around dish, no items crossing cell boundaries. Left to right top to bottom: (1) Balti mamtu pleated steamed meat dumplings; (2) Hunza Nagar chapshuro browned flat meat-filled pie sliced to reveal minced filling; (3) Balti balay bowl of handmade noodles and goat broth; (4) Balti prapo wheat noodles coated with earthy ground walnut and apricot oil; (5) Balti marzan smooth mound of cooked wheat dough, pool of golden apricot oil at the center; (6) Hunza gyaling stack of thin buckwheat pancakes with apricot oil; (7) Hunza diram phitti rustic thick baked sprouted-wheat bread torn open; (8) Balti namkeen tea opaque pale salted tea in a rustic ceramic cup; (9) Hunza dried apricots and glass jar of apricot preserve. Authentic northern Pakistani home cooking, warm natural side light, dark timber and warm terracotta linens, distinct plate color in each cell, delicious tactile food styling. No text, labels or logos. Website menu image atlas, food identifiable in each tile.
+
+### Contact sheet 2
+
+Create one square website editorial food image atlas, exactly 3 columns and 3 rows of equal tiles, flush edge to edge without gutters, no text, completely independent food dishes centered within cell boundaries, accurate South Asian and Northern Pakistan cooking. Left to right top to bottom: (1) whole grilled trout with charred skin and lemon on glazed plate; (2) Pakistani mutton karahi with meat pieces, reduced red tomato masala, green chilli and ginger in a black metal karahi; (3) Pakistani seekh kebab barbecue skewers with onions; (4) Pakistani yellow daal with cumin tempering; (5) Pakistani halwa puri breakfast with puffed puris, chickpeas and semolina halwa; (6) Pakistani family platter with pulao, roast meat and raita in small separate bowls; (7) Pakistani milk chai amber in clear cup; (8) Hunza Nagar dawdoo handmade noodle soup in earthy bowl with fresh herbs; (9) Gilgit Baltistan harissa thick wheat and shredded meat porridge with ghee. Mouthwatering close-up photography, natural warm side light and earthy props and backgrounds, culturally authentic plating, no text, no watermarks.

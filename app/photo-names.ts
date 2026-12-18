@@ -332,6 +332,69 @@ export const photoCredits = [
     "source": "https://commons.wikimedia.org/wiki/File:Buddha_at_Kargah_Gilgit.jpg",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "image": "toyota-corolla",
+    "name": "Toyota Corolla sedan",
+    "author": "Alexander Migl",
+    "kind": "vehicle",
+    "source": "https://commons.wikimedia.org/wiki/File:Toyota_Corolla_(E210)_sedan_IMG_4190.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "image": "toyota-yaris",
+    "name": "Toyota Yaris ATIV sedan",
+    "author": "M.rJirapat",
+    "kind": "vehicle",
+    "source": "https://commons.wikimedia.org/wiki/File:2017_Toyota_Yaris_ATIV_1.2_E_Front.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "image": "toyota-land-cruiser",
+    "name": "Toyota Land Cruiser 200",
+    "author": "Ethan Llamas",
+    "kind": "vehicle",
+    "source": "https://commons.wikimedia.org/wiki/File:Toyota_Land_Cruiser_200_4.5_VX_V8_Black_-_front.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "image": "toyota-fortuner",
+    "name": "Toyota Fortuner",
+    "author": "M.rJirapat",
+    "kind": "vehicle",
+    "source": "https://commons.wikimedia.org/wiki/File:Toyota_Fortuner_(AN160)_Front.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "image": "toyota-hiace",
+    "name": "Toyota HiAce van",
+    "author": "円周率３パーセント",
+    "kind": "vehicle",
+    "source": "https://commons.wikimedia.org/wiki/File:First_facelift_white_Toyota_HiAce_H200_in_Japan.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "image": "local-4-4-jeep",
+    "name": "Jeep CJ-5, representative high-clearance 4×4",
+    "author": "Genesiser",
+    "kind": "vehicle",
+    "source": "https://commons.wikimedia.org/wiki/File:Jeep_CJ-5_org.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "image": "coaster",
+    "name": "Toyota Coaster minibus",
+    "author": "Bidgee",
+    "kind": "vehicle",
+    "source": "https://commons.wikimedia.org/wiki/File:Toyota_Coaster_(Front_view).jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
   }
 ];
 export const photoNames:Record<string,string> = Object.fromEntries(photoCredits.map(photo=>[photo.image,photo.name]));

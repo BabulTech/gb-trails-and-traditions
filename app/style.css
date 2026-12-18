@@ -258,3 +258,15 @@ dialog::backdrop{background:#101611db}
 .guide-note{margin-bottom:24px}
 .guide-note h2{margin-bottom:9px}
 @media(max-width:560px){.filters>label:first-child{grid-column:1/-1}}
+
+.food-atlas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.food-region{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--sand);border-radius:5px;overflow:hidden}
+.food-region picture{display:block;aspect-ratio:1.5;overflow:hidden}
+.food-region>div{padding:15px}
+.food-region p{margin-top:6px;color:var(--muted)}
+.food-region:hover{border-color:var(--clay)}
+.image-credit,.card-body .image-credit{font-size:.73rem;color:var(--muted);font-weight:750}
+.card-body .food-area{font-weight:800;color:var(--pine)}
+.dining-heading{margin:38px 0 15px}
+.food-detail-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0}
+.food-sources{font-size:.8rem}
